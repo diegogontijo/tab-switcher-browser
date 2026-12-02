@@ -1,11 +1,30 @@
 # Popup tab switcher
-[!IMPORTANT]
-  > This repository is an independent fork of
-  > [Popup Tab Switcher](https://github.com/dvdvdmt/popup-tab-switcher),
-  >
-  > This fork is maintained by [Diego Gontijo](https://github.com/diegogontijo)
-  > and is not an official release of the original project.
-  > It includes modifications and improvements designed around features and behaviors that I found useful for my own browsing workflow.
+
+<!-- prettier-ignore -->
+> [!IMPORTANT]
+> This repository is an independent fork of
+> [Popup Tab Switcher](https://github.com/dvdvdmt/popup-tab-switcher),
+>
+> This fork is maintained by [Diego Gontijo](https://github.com/diegogontijo) and is not an official
+> release of the original project. It includes modifications and improvements designed around
+> features and behaviors that I found useful for my own browsing workflow.
+
+### What's different in this fork
+
+Switching works like the `Ctrl+Tab` switcher of Zen Browser and Firefox (most recently used order):
+
+- **`Alt+Q` / `Alt+Shift+Q`** are the default shortcuts.
+- **Instant first press.** The content script is loaded with every page, so the popup doesn't wait
+  for the script to be injected when the shortcut is pressed. This needs access to all sites (Chrome
+  shows "Read and change all your data on all websites"); the extension makes no network requests.
+- **No lag while holding `Alt`.** Each further press only moves the selection instead of reloading
+  the tab list from the background script.
+- **Reliable after idle.** The command is sent straight to the page, so it still works after Chrome
+  stops the extension's service worker, instead of re-injecting the script and sometimes switching
+  without showing the popup.
+- **Fewer auto switching timers.** The window is no longer refocused on every press (only for PDFs),
+  which could make a page lose focus for a moment and start the timer. The timer itself is now 700
+  ms and the popup appears after 150 ms. Both are adjustable in the settings.
 
 ![Popup tab switcher logo](./readme-assets/tab-switcher-logo.png)
 
@@ -31,13 +50,13 @@ Default shortcuts to trigger the extension are:
 
 <ul>
   <li>
-    <code>Alt+Y</code> to select tabs from top to bottom (recent to old)
+    <code>Alt+Q</code> to select tabs from top to bottom (recent to old)
     <details><summary>demo</summary>
       <img src="./readme-assets/switching-forward.gif" alt="Work demo. Switching forward" />
     </details> 
   </li>
   <li>
-    <code>Alt+Shift+Y</code> to select tabs from bottom to top (old to recent)
+    <code>Alt+Shift+Q</code> to select tabs from bottom to top (old to recent)
     <details><summary>demo</summary>
       <img src="./readme-assets/switching-backward.gif" alt="Work demo. Switching backward" />
     </details> 
@@ -79,7 +98,7 @@ You can open the extension settings by clicking on its icon near the address bar
 | Max number of tabs              | Specifies how many recently used tabs to show in the popup                                                                                                                                                                                                 |
 | Font size                       | Sets the size of the tab title text                                                                                                                                                                                                                        |
 | Icon size                       | Sets the size of the tab icon                                                                                                                                                                                                                              |
-| Auto switching timeout          | If a page has no focus (address bar or search field is focused, etc.) then the extension starts a timer by the end of which it will switch a user to the selected tab. This timer restarts on each selection command (`Alt+Y` or `Alt+Shift+Y` by default) |
+| Auto switching timeout          | If a page has no focus (address bar or search field is focused, etc.) then the extension starts a timer by the end of which it will switch a user to the selected tab. This timer restarts on each selection command (`Alt+Q` or `Alt+Shift+Q` by default) |
 | Text scroll delay               | If a tab title is wider than the popup then its overflowing part will be hidden. When such a tab is selected its text will be scrolled. This option delays the start of the scrolling                                                                      |
 | Text scroll speed               | Sets the speed of a selected tab text scrolling                                                                                                                                                                                                            |
 | Switch to a previously used tab | Switch to a previously active tab when a current one closes                                                                                                                                                                                                |
@@ -102,7 +121,8 @@ extension you can try one of the next approaches.
 [Karabiner-Elements](https://pqrs.org/osx/karabiner/index.html) is a free keyboard customizer for
 macOS. After its installation you need to place
 [this config file](https://github.com/dvdvdmt/my-configs/blob/master/karabiner/Chrome_Ctrl-Tab_to_Alt-Y.json)
-to `~/.config/karabiner/assets/complex_modifications/` and enable this modification in
+to `~/.config/karabiner/assets/complex_modifications/` (it maps `Ctrl+Tab` to `Alt+Y`, so either set
+`Alt+Y` as the extension shortcut or change the config to `Alt+Q`) and enable this modification in
 Karabiner-Elements Preferences (Complex Modifications > Add rule > Maps switching between tabs in
 Chrome...). Karabiner has a bug that causes releasing `Ctrl` key on mouse movements
 ([details](https://github.com/pqrs-org/Karabiner-Elements/issues/978)), this results on instant
@@ -118,7 +138,7 @@ You can find necessary macros in
 
 ## FAQ
 
-> Is there a way to change the default shortcut (Alt+Y)?
+> Is there a way to change the default shortcut (Alt+Q)?
 
 Yes you can do this in Chrome (Extensions > Keyboard shortcuts `chrome://extensions/shortcuts`)
 
