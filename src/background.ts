@@ -89,19 +89,47 @@ export async function handleCommand(command: string) {
     await switchToPreviousTab()
     return
   }
-  if (await initializeContentScript(active)) {
+  if (isPdf(active)) {
     // This forced activation solves the problem with document.contentType === 'application/pdf'
     // when the document.hasFocus() returns false.
+    // It is limited to PDFs because refocusing the window on every shortcut press can make
+    // a regular page lose focus for a moment, which turns on the auto switching timer.
     await activateTab(activeTab as ChromeTab)
-    // send the command to the content script
-    await chrome.tabs.sendMessage(active.id, selectTab(command === Command.NEXT ? 1 : -1))
-  } else {
-    // Tab initialization may fail due to different reasons:
-    // - the page is not loaded,
-    // - the initialization timeout passed.
-    // If this happens we are switching to the previous tab
-    await switchToPreviousTab()
   }
+  const increment = command === Command.NEXT ? 1 : -1
+  // The content script is normally already on the page (it is declared in the manifest),
+  // so the command is sent right away. Asking the page directly also works after the service
+  // worker was stopped by the browser and forgot which tabs were initialized.
+  if (await sendSelectTab(active.id, increment)) {
+    return
+  }
+  // Nobody answered: the page was open before the extension was installed or reloaded.
+  if ((await initializeContentScript(active)) && (await sendSelectTab(active.id, increment))) {
+    return
+  }
+  // Tab initialization may fail due to different reasons:
+  // - the page is not loaded,
+  // - the initialization timeout passed.
+  // If this happens we are switching to the previous tab
+  await switchToPreviousTab()
+}
+
+/**
+ * Sends the "select tab" command to the content script of the tab.
+ * Resolves with false when there is no content script listening on the page.
+ */
+async function sendSelectTab(tabId: number, increment: number): Promise<boolean> {
+  try {
+    await chrome.tabs.sendMessage(tabId, selectTab(increment))
+    return true
+  } catch (e) {
+    log(`[sendSelectTab no content script]`, tabId, e)
+    return false
+  }
+}
+
+function isPdf(tab: ITab): boolean {
+  return /\.pdf($|[?#])/i.test(tab.url)
 }
 
 async function handleWindowActivation(windowId: number) {
