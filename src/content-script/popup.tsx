@@ -504,6 +504,10 @@ export class PopupTabSwitcherElement extends HTMLElement {
 }
 
 export function initPopupTabSwitcher(): void {
+  // Documents without a body (plain XML, SVG, etc.) can't host the popup.
+  if (!document.body) {
+    return
+  }
   const id = 'popup-tab-switcher'
   const existingEl = document.getElementById(id)
   if (existingEl) {
