@@ -136,7 +136,7 @@ export function SettingsForm(props: IProps) {
       </div>
       <div
         class={styles.settings__row}
-        title="If a page has no focus (address bar or search field is focused, etc.) then the extension starts a timer by the end of which it will switch a user to the selected tab. This timer restarts on each selection command (Alt+Y or Alt+Shift+Y by default)"
+        title="If a page has no focus (address bar or search field is focused, etc.) then the extension starts a timer by the end of which it will switch a user to the selected tab. This timer restarts on each selection command (Alt+Q or Alt+Shift+Q by default)"
       >
         <label for="autoSwitchingTimeout" class={styles.settings__label}>
           <i class={styles.iconInLabel}>timelapse</i>

@@ -41,7 +41,7 @@ async function initializeAndClosePopup(page: HelperPage) {
 
 async function pressAndReleaseShortcut(page: HelperPage, holdDurationMs: number) {
   await page.keyboard.down('Alt')
-  await page.keyboard.press('KeyY')
+  await page.keyboard.press('KeyQ')
   await waitFor(holdDurationMs)
   await page.keyboard.up('Alt')
   await page.evaluate(() => window.e2e.waitUntilCommandReachesTheBackgroundScript())
@@ -157,7 +157,7 @@ describe('popup', function TestPopup() {
       await preparePopupRenderTracking(sourcePage)
 
       await sourcePage.keyboard.down('Alt')
-      await sourcePage.keyboard.press('KeyY')
+      await sourcePage.keyboard.press('KeyQ')
       await waitFor(50)
       await firstPage.bringToFront()
       await firstPage.keyboard.up('Alt')
@@ -166,7 +166,7 @@ describe('popup', function TestPopup() {
 
       await sourcePage.bringToFront()
       await sourcePage.keyboard.down('Alt')
-      await sourcePage.keyboard.press('KeyY')
+      await sourcePage.keyboard.press('KeyQ')
       await waitFor(50)
       await sourcePage.close()
       await waitFor(550)
@@ -182,14 +182,14 @@ describe('popup', function TestPopup() {
       await page.isVisible(contentScript.root)
     }
 
-    it('opens on "Alt+Y"', async () => {
+    it('opens on "Alt+Q"', async () => {
       const page = await helper.openPage('wikipedia.html')
       await popupOpens(page)
       // Works after page reload
       await popupOpens(await helper.openPage('wikipedia.html', page))
     })
 
-    it('opens on "Alt+Y" even if the page has popup-tab-switcher element', async () => {
+    it('opens on "Alt+Q" even if the page has popup-tab-switcher element', async () => {
       const page = await helper.openPage('page-with-popup-tab-switcher.html')
       await popupOpens(page)
     })
@@ -579,13 +579,13 @@ describe('popup', function TestPopup() {
       await helper.openPage('example.html')
       let activeTab = await helper.getActivePage()
       await activeTab.keyboard.down('Control')
-      await activeTab.keyboard.press('KeyY')
+      await activeTab.keyboard.press('KeyQ')
       await activeTab.keyboard.up('Control')
       activeTab = await helper.getActivePage()
       let tabTitle = await activeTab.title()
       assert.strictEqual('Wikipedia', tabTitle)
       await activeTab.keyboard.down('Meta') // Command or Windows key
-      await activeTab.keyboard.press('KeyY')
+      await activeTab.keyboard.press('KeyQ')
       await activeTab.keyboard.up('Meta')
       activeTab = await helper.getActivePage()
       tabTitle = await activeTab.title()

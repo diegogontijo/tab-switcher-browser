@@ -28,13 +28,13 @@
   "commands": {
     "next": {
       "suggested_key": {
-        "default": "Alt+Y"
+        "default": "Alt+Q"
       },
       "description": "Open recent tabs list. Select next"
     },
     "previous": {
       "suggested_key": {
-        "default": "Alt+Shift+Y"
+        "default": "Alt+Shift+Q"
       },
       "description": "Open recent tabs list. Select previous"
     }

@@ -21,9 +21,9 @@ export function sendCommandOnShortcut({key, altKey, ctrlKey, metaKey, shiftKey}:
   )
   const keyLower = key.toLowerCase()
   const isModifier = altKey || ctrlKey || metaKey
-  if (shiftKey && isModifier && keyLower === 'y') {
+  if (shiftKey && isModifier && keyLower === 'q') {
     lastCommandPromise = sendMessage(command(Command.PREVIOUS))
-  } else if (isModifier && keyLower === 'y') {
+  } else if (isModifier && keyLower === 'q') {
     lastCommandPromise = sendMessage(command(Command.NEXT))
   }
 }

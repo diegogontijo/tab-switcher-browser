@@ -7,7 +7,7 @@ Content Script main thread (browser page).
 ```mermaid
 sequenceDiagram
   autonumber
-  Chrome ->> Background: on Command (Alt+Y)
+  Chrome ->> Background: on Command (Alt+Q)
   Background ->> ContentScript: init ContentScript
   Note over Background, ContentScript: Background executes ContentScript<br>in the context of the page
   ContentScript ->> Background: ContentScript started

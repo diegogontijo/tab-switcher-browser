@@ -102,7 +102,7 @@ export class PuppeteerPopupHelper {
   async selectTabForward() {
     const page = await this.getActivePage()
     await page.keyboard.down('Alt')
-    await page.keyboard.press('KeyY')
+    await page.keyboard.press('KeyQ')
     await page.evaluate(() => window.e2e.waitUntilCommandReachesTheBackgroundScript())
   }
 
@@ -110,7 +110,7 @@ export class PuppeteerPopupHelper {
     const page = await this.getActivePage()
     await page.keyboard.down('Alt')
     await page.keyboard.down('Shift')
-    await page.keyboard.press('KeyY')
+    await page.keyboard.press('KeyQ')
     await page.evaluate(() => window.e2e.waitUntilCommandReachesTheBackgroundScript())
   }
 
