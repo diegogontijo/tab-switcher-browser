@@ -307,10 +307,9 @@ export function Popup({element}: IProps) {
       [Message.CLOSE_POPUP]: closePopup,
       [Message.SELECT_TAB]: async ({increment}) => {
         if (store.isOpen) {
-          await syncStoreWithBackground()
-          if (!store.isOpen) {
-            return
-          }
+          // The tab list was loaded when the popup opened, so each further press only moves
+          // the selection. Asking the background script again on every press made holding
+          // the shortcut feel laggy.
           selectNextTab(increment)
           // When the focus is on the address bar or the 'search in the page' field
           // then the extension should switch a tab at the end of a timer.
