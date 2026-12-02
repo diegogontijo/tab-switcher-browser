@@ -19,8 +19,8 @@ export interface ISettings {
 export const defaultSettings: ISettings = {
   textScrollDelay: 1000,
   textScrollSpeed: 1,
-  autoSwitchingTimeout: 1000,
-  popupShowDelay: 200,
+  autoSwitchingTimeout: 700,
+  popupShowDelay: 150,
   numberOfTabsToShow: 7,
   isDarkTheme: false,
   popupWidth: 420,
